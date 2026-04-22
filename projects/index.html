@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | ABC Architects & Consultants</title>
+  <meta name="description" content="Selected housing society redevelopment projects by ABC Architects & Consultants — Mumbai suburbs, ₹50–100 Cr projects since 1987." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    html { scroll-behavior: smooth; }
+    .img-zoom img { transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .img-zoom:hover img { transform: scale(1.06); }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.08); }
+    .project-card { transition: box-shadow 0.3s ease; }
+    .project-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .filter-btn.active { background-color: #1c1917; color: #fff; border-color: #1c1917; }
+  </style>
+</head>
+<body class="bg-stone-50 text-gray-800">
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="../index.html" class="flex flex-col leading-none">
+          <span class="font-serif text-lg lg:text-xl font-semibold text-gray-900 tracking-wide">ABC Architects</span>
+          <span class="text-[10px] text-stone-400 tracking-[0.22em] uppercase mt-0.5">& Consultants</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="../index.html" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Home</a>
+          <a href="./index.html" class="text-sm text-gray-700 hover:text-gray-900 transition-colors font-medium">Projects</a>
+          <a href="tel:+919111191111" class="inline-flex items-center gap-2 bg-gray-900 text-white text-sm font-medium px-5 py-2.5 hover:bg-stone-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            Call Now
+          </a>
+        </div>
+        <button id="menu-btn" class="md:hidden p-2 text-gray-600 hover:text-gray-900" onclick="toggleMenu()" aria-label="Toggle navigation">
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100">
+      <div class="px-6 py-5 flex flex-col gap-5">
+        <a href="../index.html" class="text-sm text-gray-600">Home</a>
+        <a href="./index.html" class="text-sm text-gray-800 font-medium">Projects</a>
+        <a href="tel:+919111191111" class="text-sm font-semibold text-gray-900">+91 91111 91111</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ PAGE HEADER ═══════════════════ -->
+  <section class="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <p class="text-stone-400 text-[10px] tracking-[0.3em] uppercase mb-4">Our Portfolio</p>
+      <h1 class="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4">Selected Projects</h1>
+      <p class="text-stone-400 leading-relaxed max-w-xl">
+        A selection of housing society redevelopment projects completed across Mumbai suburbs. Each project reflects our commitment to precision, quality, and resident satisfaction.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FILTER BAR ═══════════════════ -->
+  <section class="bg-white border-b border-stone-100 sticky top-16 lg:top-20 z-30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-wrap items-center gap-3">
+      <span class="text-xs text-stone-400 uppercase tracking-widest mr-2 shrink-0">Filter:</span>
+      <button class="filter-btn active text-xs border border-stone-300 px-4 py-1.5 transition-colors" data-filter="all">All Projects</button>
+      <button class="filter-btn text-xs border border-stone-300 px-4 py-1.5 hover:bg-stone-50 transition-colors" data-filter="western">Western Suburbs</button>
+      <button class="filter-btn text-xs border border-stone-300 px-4 py-1.5 hover:bg-stone-50 transition-colors" data-filter="central">Central Mumbai</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PROJECTS GRID ═══════════════════ -->
+  <section class="py-16 lg:py-24 bg-stone-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Project 1 -->
+        <article class="project-card bg-white group" data-location="western">
+          <a href="./project-1.html" class="block">
+            <div class="img-zoom overflow-hidden aspect-[4/3]">
+              <img src="../assets/images/project-1.png" alt="Shantinagar CHS Redevelopment, Andheri West" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] text-stone-400 uppercase tracking-[0.2em]">Andheri West</span>
+                <span class="text-[10px] bg-stone-100 text-stone-600 px-2 py-1 uppercase tracking-wider">₹65 Cr</span>
+              </div>
+              <h2 class="font-serif text-xl font-semibold text-gray-900 group-hover:text-stone-600 transition-colors mb-2">Shantinagar CHS Redevelopment</h2>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">G+14 luxury residential tower developed for a 72-member housing society. Full turnkey delivery including approvals, construction, and possession.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                <div class="flex gap-4 text-xs text-stone-400">
+                  <span>Redevelopment</span>
+                  <span>·</span>
+                  <span>2021–2024</span>
+                </div>
+                <span class="text-xs text-gray-700 border-b border-gray-700 pb-0.5 group-hover:text-stone-500 group-hover:border-stone-400 transition-colors">View →</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card bg-white group" data-location="western">
+          <a href="./project-2.html" class="block">
+            <div class="img-zoom overflow-hidden aspect-[4/3]">
+              <img src="../assets/images/project-2.png" alt="Greenview Society Redevelopment, Borivali East" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] text-stone-400 uppercase tracking-[0.2em]">Borivali East</span>
+                <span class="text-[10px] bg-stone-100 text-stone-600 px-2 py-1 uppercase tracking-wider">₹72 Cr</span>
+              </div>
+              <h2 class="font-serif text-xl font-semibold text-gray-900 group-hover:text-stone-600 transition-colors mb-2">Greenview Society Redevelopment</h2>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">Twin residential towers with clubhouse, terrace gardens, and modern amenities for a 96-member society transitioning into premium living.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                <div class="flex gap-4 text-xs text-stone-400">
+                  <span>Redevelopment</span>
+                  <span>·</span>
+                  <span>2019–2023</span>
+                </div>
+                <span class="text-xs text-gray-700 border-b border-gray-700 pb-0.5 group-hover:text-stone-500 group-hover:border-stone-400 transition-colors">View →</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card bg-white group" data-location="central">
+          <a href="./project-3.html" class="block">
+            <div class="img-zoom overflow-hidden aspect-[4/3]">
+              <img src="../assets/images/project-3.png" alt="Seabreeze CHS Redevelopment, Bandra West" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] text-stone-400 uppercase tracking-[0.2em]">Bandra West</span>
+                <span class="text-[10px] bg-stone-100 text-stone-600 px-2 py-1 uppercase tracking-wider">₹95 Cr</span>
+              </div>
+              <h2 class="font-serif text-xl font-semibold text-gray-900 group-hover:text-stone-600 transition-colors mb-2">Seabreeze CHS Redevelopment</h2>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">Premium sea-view residences for a legacy Bandra society — high-specification interiors, concierge services, and landmark architecture.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                <div class="flex gap-4 text-xs text-stone-400">
+                  <span>Redevelopment</span>
+                  <span>·</span>
+                  <span>2020–2024</span>
+                </div>
+                <span class="text-xs text-gray-700 border-b border-gray-700 pb-0.5 group-hover:text-stone-500 group-hover:border-stone-400 transition-colors">View →</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div>
+      <!-- No results message -->
+      <div id="no-results" class="hidden text-center py-20 text-stone-400 text-sm">No projects found for this filter.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA STRIP ═══════════════════ -->
+  <section class="py-16 lg:py-20 bg-white border-t border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-gray-900 mb-2">Is your society considering redevelopment?</h2>
+        <p class="text-gray-500 text-sm leading-relaxed max-w-lg">Speak to us for a no-obligation consultation. We will assess your society's potential and walk you through the process.</p>
+      </div>
+      <a href="tel:+919111191111" class="inline-flex items-center gap-2 bg-gray-900 text-white text-sm font-medium px-8 py-4 hover:bg-stone-800 transition-colors shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+        Call: +91 91111 91111
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="bg-gray-900 text-stone-400 pt-14 pb-20 md:pb-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 mb-10">
+        <div>
+          <div class="font-serif text-white text-lg mb-1">ABC Architects &amp; Consultants</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-4">Established 1987</div>
+          <p class="text-sm text-stone-400 leading-relaxed max-w-xs">Mumbai's specialists in housing society redevelopment. Trusted by societies across the suburbs for over 37 years.</p>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-4">Quick Links</div>
+          <ul class="space-y-3 text-sm">
+            <li><a href="../index.html" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="./index.html" class="hover:text-white transition-colors">Projects</a></li>
+            <li><a href="tel:+919111191111" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-4">Get in Touch</div>
+          <div class="text-sm space-y-3">
+            <div>Mumbai, Maharashtra, India</div>
+            <a href="tel:+919111191111" class="block text-white hover:text-stone-300 transition-colors font-medium text-base">+91 91111 91111</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-stone-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-stone-600">
+        <span>© 2026 ABC Architects &amp; Consultants. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Call CTA -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden">
+    <a href="tel:+919111191111" class="flex items-center justify-center gap-2 bg-gray-900 text-white py-4 text-sm font-semibold shadow-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+      </svg>
+      Call Now: +91 91111 91111
+    </a>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    window.addEventListener('scroll', function () {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projects-grid article');
+    const noResults = document.getElementById('no-results');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        const filter = this.dataset.filter;
+        let visible = 0;
+
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.location === filter;
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+
+        noResults.classList.toggle('hidden', visible > 0);
+      });
+    });
+  </script>
+</body>
+</html>
