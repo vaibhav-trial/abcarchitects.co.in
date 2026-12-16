@@ -515,7 +515,7 @@
       </div>
       <div
         class="border-t border-stone-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-stone-600">
-        <span>© 2027 ABC Architects &amp; Consultants. All rights reserved.</span>
+        <span>© <span data-year></span> ABC Architects &amp; Consultants. All rights reserved.</span>
         <span>Mumbai, India</span>
       </div>
     </div>
@@ -589,6 +589,12 @@
       // Sync on load (handles hard-refresh while scrolled)
       progress = Math.min(1, Math.max(0, window.scrollY / SCROLL_RANGE));
     }());
+    (() => {
+      const yearNode = document.querySelector('[data-year]');
+      if (yearNode) {
+        yearNode.textContent = String(new Date().getFullYear());
+      }
+    });
   </script>
 </body>
 
